@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSc ADS & DIDSAC Update</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 40px;
+            overflow-y: auto;
+        }
+
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 60px 120px 60px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.8s ease-out;
+            text-align: center;
+            margin: 60px auto;
+            overflow-y: auto;
+            max-height: calc(100vh - 200px);
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide h1 {
+            color: #2c3e50;
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .slide h2 {
+            color: #34495e;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            font-weight: 600;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        .slide h3 {
+            color: #2980b9;
+            font-size: 1.8em;
+            margin: 30px 0 20px 0;
+            font-weight: 600;
+        }
+
+        .slide p, .slide li {
+            color: #2c3e50;
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .slide ul {
+            text-align: left;
+            margin: 20px 0;
+            padding-left: 40px;
+        }
+
+        .slide li {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .slide li::marker {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8e6cf 0%, #dcedc1 100%);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+            text-align: left;
+        }
+
+        .course-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 6px solid #3498db;
+        }
+
+        .course-section h4 {
+            color: #2980b9;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .course-code {
+            font-family: 'Courier New', monospace;
+            background: #3498db;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            color: #2c3e50;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .timeline {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 6px solid #e67e22;
+        }
+
+        .logo-area {
+            margin-bottom: 40px;
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            color: #7f8c8d;
+            font-weight: 300;
+            margin-top: 20px;
+        }
+
+        .department-badge {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="slideshow-container">
+        <div class="slide-counter">
+            <span id="slideNumber">1</span> / <span id="totalSlides">7</span>
+        </div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="logo-area">
+                <div class="department-badge">Department of Science</div>
+                <h1>MSc Applied Data Science & DIDSAC</h1>
+                <p class="subtitle">Program Development & Institute Progress Update</p>
+            </div>
+            <div class="timeline">
+                <h3>📅 Today's Agenda</h3>
+                <p>Comprehensive update on our Master's program development, Institute achievements, research partnerships, and upcoming opportunities for collaboration.</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Program Development Overview -->
+        <div class="slide">
+            <h2>🎓 MSc Applied Data Science Program</h2>
+            <div class="timeline">
+                <p><strong>Current Status:</strong> <span class="highlight">Awaiting final Senate approval</span></p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">First Semester Courses Ready by September</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">Second Semester Courses in Development</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Core Pillars: Technical + Ethical + Entrepreneurial</div>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Combining technical depth, ethical grounding, and entrepreneurial thinking to ensure our graduates are globally competitive.</p>
+        </div>
+
+        <!-- Slide 3: Course Details -->
+        <div class="slide">
+            <h2>📚 Curriculum Structure</h2>
+            
+            <div class="courses-grid">
+                <div class="course-section">
+                    <h4>🚀 First Semester (Ready September 2025)</h4>
+                    <ul>
+                        <li><span class="course-code">MDS 601</span> Data Science with R/Python</li>
+                        <li><span class="course-code">MDS 603</span> Responsible AI, Data Governance & Ethics</li>
+                        <li><span class="course-code">MDS 606</span> Entrepreneurship and Innovation</li>
+                        <li><span class="course-code">MDS 608</span> Principles of Machine Learning</li>
+                    </ul>
+                </div>
+                
+                <div class="course-section">
+                    <h4>⚡ Second Semester (Next Phase)</h4>
+                    <ul>
+                        <li><span class="course-code">MDS 602</span> Modelling and Simulations</li>
+                        <li><span class="course-code">MDS 604</span> Project Management & Technical Writing</li>
+                        <li><span class="course-code">MDS 607</span> Cloud Computing</li>
+                        <li><span class="course-code">MDS 609</span> Research Methodology</li>
+                        <li><span class="course-code">MDS 621</span> Advanced Data Mining & Warehousing</li>
+                        <li><span class="course-code">MDS 631</span> Time Series Analysis</li>
+                        <li><span class="course-code">MDS 641</span> Business Intelligence and Visualization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: DIDSAC Progress -->
+        <div class="slide">
+            <h2>🏛️ DIDSAC Institute Growth</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">64</div>
+                    <div class="stat-label">FAIDA Course Graduates</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">34</div>
+                    <div class="stat-label">September Intake Prospects</div>
+                </div>
+            </div>
+
+            <h3>📅 Upcoming Milestones</h3>
+            <div class="timeline">
+                <ul style="text-align: left;">
+                    <li><strong>Open Day:</strong> <span class="highlight">Friday next week</span> - Engaging prospective students & industry stakeholders</li>
+                    <li><strong>First-Year Students' Event:</strong> <span class="highlight">September 26</span> - Community building & mentorship</li>
+                    <li><strong>Institutional Setup:</strong> Awaiting Vice Chancellor appointment for final Institute approval</li>
+                </ul>
+            </div>
+
+            <p><strong>Impact:</strong> The Institute is gaining visibility across the university and beyond, establishing itself as a leading hub for data science education.</p>
+        </div>
+
+        <!-- Slide 5: Research & Partnerships -->
+        <div class="slide">
+            <h2>🔬 Research & Global Partnerships</h2>
+            
+            <h3>🤝 Strategic Collaborations</h3>
+            <ul style="text-align: left; margin: 30px 0;">
+                <li><strong>Qhala Partnership:</strong> AI in Research & Academia workshops with planned co-sharing data agreement for enhanced research output</li>
+                <li><strong>Deep Learning Indaba 2025:</strong> Successful participation with great visibility for Daystar</li>
+                <li><strong>Carnegie Mellon University:</strong> Upanzi Network collaboration - exciting infrastructure shift to Kenya</li>
+            </ul>
+
+            <div class="timeline">
+                <h4>🎯 Flagship Project: Scam Detection Exercise</h4>
+                <p>Domiciled with DIDSAC, this pilot project will leverage <span class="highlight">Honeynet infrastructure shifting to Kenya in September</span>. Data collection is actively ongoing.</p>
+            </div>
+
+            <p><strong>Vision:</strong> Positioning DIDSAC as a hub for impactful research and industry collaboration on both local and international scales.</p>
+        </div>
+
+        <!-- Slide 6: Call to Action -->
+        <div class="slide">
+            <h2>🤝 Collaboration with School of Science Programs</h2>
+            
+            <div class="timeline">
+                <h3>Data Science Applications in Our Existing Programs</h3>
+                <p>We invite colleagues from our <strong>School of Science programs</strong> to explore data science collaborations:</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">💻 Information Communication Technology</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">🖥️ Applied Computer Science</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">🌍 Environmental Health</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">🏥 Public Health (Diploma & Master's)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">📊 Actuarial Science</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">🧬 Biomedical Science</div>
+                </div>
+            </div>
+
+            <h3>🎯 Specific Collaboration Opportunities</h3>
+            <ul style="text-align: left; margin: 30px 0;">
+                <li><strong>ICT & Computer Science:</strong> Advanced algorithms, AI/ML applications, and software development with data analytics</li>
+                <li><strong>Environmental Health:</strong> Environmental data monitoring, predictive modeling for health risks, and GIS analytics</li>
+                <li><strong>Public Health:</strong> Epidemiological modeling, health data analytics, and population health insights with dedicated short courses and analytical tools</li>
+                <li><strong>Actuarial Science:</strong> Advanced statistical modeling, risk analytics, and financial data science applications</li>
+                <li><strong>Biomedical Science:</strong> Bioinformatics, medical data analysis, and health informatics research</li>
+            </ul>
+
+            <div class="timeline" style="text-align: center; margin-top: 40px;">
+                <h3>🚀 Strengthening Our School of Science Through Data Science Excellence</h3>
+                <p>Together, we can enhance research capabilities, improve student outcomes, and create innovative interdisciplinary opportunities within our School of Science programs.</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: What's Next -->
+        <div class="slide">
+            <h2>🚀 What's Next? Our 2025-2026 Roadmap</h2>
+            
+            <div class="timeline">
+                <h3>📈 Program Expansion This Semester</h3>
+                <p>We're launching development of the <span class="highlight">Bachelor of Science in Data Science and Artificial Intelligence</span></p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">2025</div>
+                    <div class="stat-label">BSc Data Science & AI Development Begins</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2026</div>
+                    <div class="stat-label">Complete Pipeline: Diploma → Bachelor's → Master's</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Qualification Levels in Data Science & AI</div>
+                </div>
+            </div>
+
+            <h3>🔬 DIDSAC Research Groups & Grant Opportunities</h3>
+            <div class="course-section" style="text-align: left; margin: 30px auto; max-width: 800px;">
+                <h4>🎯 Research Infrastructure Benefits</h4>
+                <ul>
+                    <li><strong>Dedicated Research Groups:</strong> Specialized teams domiciled within DIDSAC for focused research initiatives</li>
+                    <li><strong>Grant Applications:</strong> Institutional backing for funding opportunities and collaborative research proposals</li>
+                    <li><strong>Workshop Hosting:</strong> Platform for academic and industry training programs</li>
+                    <li><strong>Dataset Access:</strong> Centralized data resources and partnerships for research projects</li>
+                    <li><strong>Public Health Support:</strong> Specialized short courses and analytical tools for Diploma and Master's in Public Health programs</li>
+                </ul>
+            </div>
+
+            <div class="timeline" style="margin-top: 40px;">
+                <h3>💡 Your Invitation to Excellence</h3>
+                <p><strong>We encourage all colleagues to plug into this expanding ecosystem!</strong> Join us in building Kenya's premier data science and AI education hub.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="changeSlide(-1)" id="prevBtn">← Previous</button>
+        <button class="nav-btn" onclick="changeSlide(1)" id="nextBtn">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (n >= totalSlides) currentSlide = 0;
+            if (n < 0) currentSlide = totalSlides - 1;
+            
+            slides[currentSlide].classList.add('active');
+            document.getElementById('slideNumber').textContent = currentSlide + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+        
+        function changeSlide(direction) {
+            currentSlide += direction;
+            showSlide(currentSlide);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+        
+        // Initialize
+        showSlide(0);
+        
+        // Auto-advance slides every 30 seconds (optional - remove if not desired)
+        // setInterval(() => {
+        //     if (currentSlide < totalSlides - 1) {
+        //         changeSlide(1);
+        //     }
+        // }, 30000);
+    </script>
+</body>
+</html>
